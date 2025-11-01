@@ -14,7 +14,7 @@ body {
 
 :root {
   --bg-900: #050506;
-  --card-900: #0f0f10;
+  --card-900: #0f0f1030;
   --muted: #bfc4c8;
   --accent: #c0262e;
   --accent-2: #ff4747;
@@ -338,12 +338,12 @@ header {
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 1s ease, box-shadow 1s ease;
 }
 
 .program-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 18px 36px rgba(192, 38, 46, 0.18);
+  box-shadow: 0 10px 20px rgba(192, 38, 46, 0.18);
 }
 
 .program-card img {
@@ -708,12 +708,12 @@ header {
     width: 100%;
     justify-content: space-between;
   }
-.cluster-grid {
-  width: 100%;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: auto;
-  height: auto;
-}
+  .cluster-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+  }
 
   .program-grid,
   .trainer-grid,
@@ -740,36 +740,97 @@ header {
   .contact-image img {
     max-width: 350px;
   }
- 
 
-@media (max-width: 500px) {
-  .hero {
-    padding: 20px;
+  @media (max-width: 500px) {
+    .hero {
+      padding: 20px;
+    }
+
+    .controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .primary-btn,
+    .ghost-btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .program-card img,
+    .trainer-card img {
+      height: 220px;
+    }
+
+    .testimonial-card {
+      width: 100%;
+    }
+
+    .footer-content {
+      gap: 30px;
+    }
   }
+}
+/* =========================== GYM-THEMED "BARBELL GLOW" SCROLLBAR =========================== */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
 
-  .controls {
-    flex-direction: column;
-    align-items: stretch;
+::-webkit-scrollbar-track {
+  background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 71, 71, 0.15);
+  box-shadow: inset 0 0 8px rgba(255, 71, 71, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: repeating-linear-gradient(
+    45deg,
+    #c0262e,
+    #ff1e1e 10px,
+    #a61b24 10px,
+    #c0262e 20px
+  );
+  border-radius: 10px;
+  border: 2px solid #111;
+  box-shadow: inset 0 0 8px #000, 0 0 10px rgba(255, 71, 71, 0.75);
+  animation: gymPulse 2.5s infinite ease-in-out;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: repeating-linear-gradient(
+    45deg,
+    #ff1e1e,
+    #ff4d4d 10px,
+    #c0262e 10px,
+    #ff1e1e 20px
+  );
+  box-shadow: inset 0 0 12px #000, 0 0 20px rgba(255, 71, 71, 1);
+  transform: scaleX(1.1);
+  cursor: grab;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* "Grip Animation" like a barbell flex */
+@keyframes gymPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 71, 71, 0.5), 0 0 20px rgba(255, 71, 71, 0.3);
   }
-
-  .primary-btn,
-  .ghost-btn {
-    width: 100%;
-    text-align: center;
+  50% {
+    box-shadow: 0 0 20px rgba(255, 71, 71, 0.9), 0 0 40px rgba(255, 71, 71, 0.6);
   }
-
-  .program-card img,
-  .trainer-card img {
-    height: 220px;
-  }
-
-  .testimonial-card {
-    width: 100%;
-  }
-
-  .footer-content {
-    gap: 30px;
+  100% {
+    box-shadow: 0 0 10px rgba(255, 71, 71, 0.5), 0 0 20px rgba(255, 71, 71, 0.3);
   }
 }
 
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff1e1e #111;
 }
